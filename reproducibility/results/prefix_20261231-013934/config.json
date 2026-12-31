@@ -1,0 +1,31 @@
+{
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "repeats": 3,
+  "kv_bytes": 536870912,
+  "concurrency": 64,
+  "n_reqs": 400,
+  "configs": [
+    {
+      "label": "b16",
+      "block": 16,
+      "pmu": null
+    },
+    {
+      "label": "b32",
+      "block": 32,
+      "pmu": null
+    },
+    {
+      "label": "b64",
+      "block": 64,
+      "pmu": null
+    },
+    {
+      "label": "b64_pmu16",
+      "block": 64,
+      "pmu": 16
+    }
+  ],
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 610.57.04",
+  "vllm": "0.36.0"
+}

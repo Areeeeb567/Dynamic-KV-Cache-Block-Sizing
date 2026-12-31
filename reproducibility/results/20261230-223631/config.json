@@ -1,0 +1,22 @@
+{
+  "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "blocks": [
+    16,
+    32,
+    64
+  ],
+  "repeats": 3,
+  "kv_bytes": 536870912,
+  "concurrency": 512,
+  "port": 8000,
+  "vllm_bin": "vllm",
+  "cooldown": 30,
+  "smoke": false,
+  "counts": {
+    "short": 3000,
+    "long": 300,
+    "mixed": 1000
+  },
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU, 610.57.04",
+  "vllm": "0.36.0"
+}

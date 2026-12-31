@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Azure Conv (full)",
+    "count": 19366,
+    "prompt_mean": 1154.6974078281523,
+    "prompt_median": 1020.0,
+    "output_mean": 211.12594237323142,
+    "output_median": 129.0,
+    "total_mean": 1365.8233502013838,
+    "total_median": 1412.0,
+    "total_p95": 4136.0,
+    "total_p99": 4259.0
+  },
+  {
+    "name": "Azure Conv (<=2048)",
+    "count": 16525,
+    "prompt_mean": 753.5161875945537,
+    "prompt_median": 931.0,
+    "output_mean": 232.50565809379728,
+    "output_median": 159.0,
+    "total_mean": 986.0218456883509,
+    "total_median": 1087.0,
+    "total_p95": 1659.0,
+    "total_p99": 1914.0
+  },
+  {
+    "name": "Azure Code (full)",
+    "count": 8819,
+    "prompt_mean": 2047.848282118154,
+    "prompt_median": 1469.0,
+    "output_mean": 27.88252636353328,
+    "output_median": 13.0,
+    "total_mean": 2075.7308084816873,
+    "total_median": 1493.0,
+    "total_p95": 7331.300000000005,
+    "total_p99": 7461.82
+  },
+  {
+    "name": "Azure Code (<=2048)",
+    "count": 5450,
+    "prompt_mean": 830.6212844036697,
+    "prompt_median": 810.0,
+    "output_mean": 26.304954128440368,
+    "output_median": 13.0,
+    "total_mean": 856.9262385321101,
+    "total_median": 836.5,
+    "total_p95": 1887.5500000000002,
+    "total_p99": 2012.5100000000002
+  },
+  {
+    "name": "Alpaca (Mistral Tekken)",
+    "count": 52002,
+    "prompt_mean": 17.960886119764623,
+    "prompt_median": 14.0,
+    "output_mean": 57.16883966001308,
+    "output_median": 42.0,
+    "total_mean": 75.1297257797777,
+    "total_median": 60.0,
+    "total_p95": 175.0,
+    "total_p99": 281.0
+  },
+  {
+    "name": "Alpaca (TinyLlama)",
+    "count": 52002,
+    "prompt_mean": 20.084208299680782,
+    "prompt_median": 16.0,
+    "output_mean": 64.5132302603746,
+    "output_median": 47.0,
+    "total_mean": 84.59743856005538,
+    "total_median": 68.0,
+    "total_p95": 199.0,
+    "total_p99": 318.0
+  },
+  {
+    "name": "GPU Short (sample)",
+    "count": 3000,
+    "prompt_mean": 19.950666666666667,
+    "prompt_median": 16.0,
+    "output_mean": 65.48933333333333,
+    "output_median": 45.0,
+    "total_mean": 85.44,
+    "total_median": 67.0,
+    "total_p95": 205.0,
+    "total_p99": 315.00999999999976
+  },
+  {
+    "name": "GPU Long (sample)",
+    "count": 300,
+    "prompt_mean": 749.6433333333333,
+    "prompt_median": 896.0,
+    "output_mean": 232.31,
+    "output_median": 160.5,
+    "total_mean": 981.9533333333334,
+    "total_median": 1032.5,
+    "total_p95": 1625.7500000000002,
+    "total_p99": 1787.2699999999998
+  },
+  {
+    "name": "GPU Mixed (sample)",
+    "count": 1000,
+    "prompt_mean": 386.538,
+    "prompt_median": 70.0,
+    "output_mean": 151.449,
+    "output_median": 96.0,
+    "total_mean": 537.987,
+    "total_median": 232.0,
+    "total_p95": 1560.05,
+    "total_p99": 1739.1499999999999
+  }
+]
