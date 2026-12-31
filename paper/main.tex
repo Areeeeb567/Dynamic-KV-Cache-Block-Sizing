@@ -7,14 +7,20 @@
 \usepackage{xcolor}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist{nosep,topsep=1.5pt}
 \usepackage[backend=bibtex,style=ieee,doi=true,isbn=false,url=false,eprint=false]{biblatex}
 \addbibresource{refs.bib}
-\renewcommand*{\bibfont}{\scriptsize}
+\renewcommand*{\bibfont}{\fontsize{6.4pt}{7.2pt}\selectfont}
 \setlength\bibitemsep{0pt}
-\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
-\setlength{\floatsep}{6pt plus 2pt minus 2pt}
-\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\dblfloatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\linespread{0.96}
 \usepackage{hyperref}
 
 \hypersetup{
@@ -35,9 +41,8 @@
 \maketitle
 
 \section*{Abstract}
-Key-value (KV) cache memory management is the dominant capacity bottleneck in cloud large language model (LLM) serving. Modern serving engines such as vLLM eliminate external fragmentation through paged KV-cache allocation, partitioning GPU memory into fixed-size blocks of $B$ tokens. However, fixed block sizes inevitably induce internal fragmentation in each sequence's trailing block and constrain block-aligned prefix-cache reuse. Although vLLM~0.34.0 raised its default block size from $B=16$ to $B=64$ to lower kernel metadata overhead, the end-to-end impact of this shift across heterogeneous cloud workloads has not been systematically quantified. In this paper, we present a rigorous analytical, empirical, and simulation-based evaluation of KV-cache block sizing. First, we derive a closed-form internal fragmentation model $w(B)$ and a waste-bounded block-size selection rule $B^*(\bar{L},\varepsilon)$ and validate them on three public production traces: Azure Conversation, Azure Code, and Stanford Alpaca. The analytical model tracks empirical waste within one percentage point up to $B=64$, revealing that internal waste is negligible for long requests ($0.54\%$--$2.21\%$ on Azure Conversation) yet severe for short requests ($9.09\%$ at $B=16$ vs.\ $29.89\%$ at $B=64$ on Alpaca). Second, we conduct controlled multi-repeat GPU measurements on an NVIDIA RTX~4050 running vLLM~0.36.0 with a pinned 512\,MiB KV-cache pool and FlashAttention backend. On short Alpaca requests, reducing $B$ from $64$ to $16$ increases mean concurrent batch size by $32.6\%$ ($182.2 \rightarrow 241.6$ requests), improves throughput by $7.95\%$ ($41.80 \rightarrow 45.12$\,req/s), and reduces median time-to-first-token (TTFT) by $29.9\%$ ($6.58 \rightarrow 4.61$\,s), while exposing a concurrency--preemption trade-off ($373 \rightarrow 921$ preemptions). On long conversational and mixed workloads, throughput varies by only $0.07\%$--$2.07\%$, refuting naive expectations of large universal gains. Third, we measure prefix-cache reuse on the GPU across $B \in \{16,32,64\}$ and evaluate vLLM~0.36.0's sub-block matching option (\texttt{--prefix-match-unit 16}). On $40$-token shared system prompts, $B=64$ suffers a complete $0.0\%$ hit-rate collapse while $B=16$ achieves a $50.2\%$ hit rate, $+26.2\%$ higher throughput ($67.68$ vs.\ $53.61$\,req/s), and $-34.4\%$ lower median TTFT ($341.8$ vs.\ $520.9$\,ms); crucially, vLLM~0.36.0 rejects \texttt{--prefix-match-unit 16} at startup for standard single-group Transformer models, leaving physical block size as the sole lever to recover short-prefix reuse. Fourth, we calibrate a discrete-event paged KV-cache simulator to our GPU runs ($0.72\%$ throughput MAPE, $R^2=0.99992$) to evaluate static sizes $B \in \{8,16,32,64,128\}$, an online sliding-window dynamic controller (starting cold from $B=64$ with zero phase-boundary knowledge), and a length-aware heterogeneous 2-replica cluster router. In phase-shifting streams, the analytical selector matches $100\%$ of the CUDA-feasible oracle, online blue-green rotation cuts runtime KV waste by $48.2\%$ and median TTFT by $26.7\%$ versus Fixed-64 (whereas naive in-place draining degrades throughput by $13.1\%$), and heterogeneous $16{+}32$ routing cuts KV waste by $58.5\%$--$61.5\%$ and median TTFT by $48.4\%$--$96.2\%$ on mixed workloads. The code and raw results needed to reproduce this study are available at \url{https://github.com/Areeeeb567/Dynamic-KV-Cache-Block-Sizing}.
-
-\par\medskip
+{\small\noindent Key-value (KV) cache memory management is the dominant capacity bottleneck in cloud large language model (LLM) serving. Modern serving engines such as vLLM eliminate external fragmentation through paged KV-cache allocation, partitioning GPU memory into fixed-size blocks of $B$ tokens. However, fixed block sizes inevitably induce internal fragmentation in each sequence's trailing block and constrain block-aligned prefix-cache reuse. Although vLLM~0.34.0 raised its default block size from $B=16$ to $B=64$ to lower kernel metadata overhead, the end-to-end impact of this shift across heterogeneous cloud workloads has not been systematically quantified. In this paper, we present a rigorous analytical, empirical, and simulation-based evaluation of KV-cache block sizing. First, we derive a closed-form internal fragmentation model $w(B)$ and a waste-bounded block-size selection rule $B^*(\bar{L},\varepsilon)$ and validate them on three public production traces: Azure Conversation, Azure Code, and Stanford Alpaca. The analytical model tracks empirical waste within one percentage point up to $B=64$, revealing that internal waste is negligible for long requests ($0.54\%$--$2.21\%$ on Azure Conversation) yet severe for short requests ($9.09\%$ at $B=16$ vs.\ $29.89\%$ at $B=64$ on Alpaca). Second, we conduct controlled multi-repeat GPU measurements on an NVIDIA RTX~4050 running vLLM~0.36.0 with a pinned 512\,MiB KV-cache pool and FlashAttention backend. On short Alpaca requests, reducing $B$ from $64$ to $16$ increases mean concurrent batch size by $32.6\%$ ($182.2 \rightarrow 241.6$ requests), improves throughput by $7.95\%$ ($41.80 \rightarrow 45.12$\,req/s), and reduces median time-to-first-token (TTFT) by $29.9\%$ ($6.58 \rightarrow 4.61$\,s), while exposing a concurrency--preemption trade-off ($373 \rightarrow 921$ preemptions). On long conversational and mixed workloads, throughput varies by only $0.07\%$--$2.07\%$, refuting naive expectations of large universal gains. Third, we measure prefix-cache reuse on the GPU across $B \in \{16,32,64\}$ and evaluate vLLM~0.36.0's sub-block matching option (\texttt{--prefix-match-unit 16}). On $40$-token shared system prompts, $B=64$ suffers a complete $0.0\%$ hit-rate collapse while $B=16$ achieves a $50.2\%$ hit rate, $+26.2\%$ higher throughput ($67.68$ vs.\ $53.61$\,req/s), and $-34.4\%$ lower median TTFT ($341.8$ vs.\ $520.9$\,ms); crucially, vLLM~0.36.0 rejects \texttt{--prefix-match-unit 16} at startup for standard single-group Transformer models, leaving physical block size as the sole lever to recover short-prefix reuse. Fourth, we calibrate a discrete-event paged KV-cache simulator to our GPU runs ($0.72\%$ throughput MAPE, $R^2=0.99992$) to evaluate static sizes $B \in \{8,16,32,64,128\}$, an online sliding-window dynamic controller (starting cold from $B=64$ with zero phase-boundary knowledge), and a length-aware heterogeneous 2-replica cluster router. In phase-shifting streams, the analytical selector matches $100\%$ of the CUDA-feasible oracle, online blue-green rotation cuts runtime KV waste by $48.2\%$ and median TTFT by $26.7\%$ versus Fixed-64 (whereas naive in-place draining degrades throughput by $13.1\%$), and heterogeneous $16{+}32$ routing cuts KV waste by $58.5\%$--$61.5\%$ and median TTFT by $48.4\%$--$96.2\%$ on mixed workloads. The code and raw results needed to reproduce this study are available at \url{https://github.com/Areeeeb567/Dynamic-KV-Cache-Block-Sizing}.\par}
+\vspace{4pt}
 
 \begin{IEEEkeywords}
 Cloud LLM serving, KV cache, PagedAttention, internal fragmentation, block sizing, prefix caching, GPU memory efficiency.
@@ -129,7 +134,7 @@ CloudSimLLM~\cite{jiang2027cloudsimllm} & Datacenter LLM simulator & Coarse requ
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig1_architecture.pdf}
+\includegraphics[width=0.86\textwidth]{../figures/fig1_architecture.pdf}
 \caption{(a)~Paged KV-cache internal fragmentation on an 85-token short request across $B \in \{16,32,64\}$ (top), and block-aligned prefix reuse on a 40-token shared system prompt showing the $0\%$ reuse cliff at $B=64$ and vLLM~0.36.0's startup rejection of \texttt{B=64, PMU=16} on single-group Transformers (bottom). (b)~Four-stage reproducible methodology linking public trace analysis, controlled RTX~4050 vLLM~0.36.0 measurements, NNLS simulator calibration, and dynamic policy evaluation.}
 \label{fig:arch}
 \end{figure*}
@@ -277,7 +282,7 @@ Table~\ref{tab:frag} and Fig.~\ref{fig:frag} compare exact empirical internal fr
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{../figures/fig2_fragmentation.pdf}
+\includegraphics[width=0.84\textwidth]{../figures/fig2_fragmentation.pdf}
 \caption{(a)~Empirical internal KV-cache waste share (markers) versus closed-form analytical model $w(B)$ (dashed lines) across $B \in \{8,16,32,64,128\}$. (b)~Theoretical upper bound on extra concurrency if internal waste were zero ($\Delta C_{\max}(B)$), illustrating why long traces gain $<2.3\%$ at $B=64$ while short Alpaca requests lose over $42\%$ theoretical capacity.}
 \label{fig:frag}
 \end{figure*}
@@ -308,7 +313,7 @@ Table~\ref{tab:gpu} and Fig.~\ref{fig:gpu} present mean $\pm$ standard deviation
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig3_gpu_performance.pdf}
+\includegraphics[width=0.88\textwidth]{../figures/fig3_gpu_performance.pdf}
 \caption{Measured RTX~4050 vLLM~0.36.0 performance across $B \in \{16,32,64\}$ (mean $\pm$ SD, $n=3$ repeats). (a)~Throughput normalized to $B=64$ (bar labels show absolute req/s). (b)~Mean concurrent running batch size normalized to $B=64$ (labels show active requests). (c)~Short-workload trade-off: smaller blocks cut median TTFT by $29.9\%$ while increasing recomputation preemptions by $2.47\times$.}
 \label{fig:gpu}
 \end{figure*}
@@ -318,6 +323,7 @@ Table~\ref{tab:gpu} and Fig.~\ref{fig:gpu} present mean $\pm$ standard deviation
 \label{tab:gpu}
 \centering
 \scriptsize
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llrrrrrrrr}
 \toprule
 \textbf{Workload} & \textbf{$B$} & \textbf{Throughput (req/s)} & \textbf{$\Delta$ vs.\ $B{=}64$} & \textbf{Output (tok/s)} & \textbf{TTFT p50 (s)} & \textbf{TPOT p50 (ms)} & \textbf{Mean Batch} & \textbf{Preemptions} & \textbf{KV Mean} \\
@@ -337,7 +343,7 @@ Table~\ref{tab:gpu} and Fig.~\ref{fig:gpu} present mean $\pm$ standard deviation
  & 32 & \textbf{3.35 $\pm$ 0.01} & \textbf{+2.07\%} & \textbf{777.7 $\pm$ 3.3} & \textbf{39.17 $\pm$ 0.39} & \textbf{25.9 $\pm$ 0.0} & 20.1 $\pm$ 0.1 & \textbf{77 $\pm$ 6} & 91.2\% \\
  & 64 & 3.28 $\pm$ 0.07 & 0.00\% & 762.0 $\pm$ 15.7 & 39.89 $\pm$ 0.75 & 26.2 $\pm$ 0.6 & 19.8 $\pm$ 0.1 & 82 $\pm$ 7 & 91.7\% \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \textbf{Short Workload (Alpaca, $\bar{L}=85.4$):} Reducing block size from vLLM's current default ($B=64$) to $B=16$ expands mean active batch concurrency by \textbf{$+32.6\%$} ($182.2 \rightarrow 241.6$ concurrent requests), closely tracking our analytical waste-reduction prediction. Because larger batches amortize GPU kernel launch and weight-read latency, end-to-end throughput rises by \textbf{$+7.95\%$} ($41.80 \rightarrow 45.12$\,req/s; $2{,}737.2 \rightarrow 2{,}954.7$ output tok/s) and median TTFT drops by \textbf{$-29.9\%$} ($6.58 \rightarrow 4.61$\,s), as requests wait far less time in the admission queue. Intermediate $B=32$ captures most of this benefit ($+19.7\%$ batch size, $+5.81\%$ throughput, $-17.6\%$ median TTFT).
@@ -358,7 +364,7 @@ Fig.~\ref{fig:prefix} reports measured GPU prefix-cache hit rates and end-to-end
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{../figures/fig4_prefix_reuse.pdf}
+\includegraphics[width=0.84\textwidth]{../figures/fig4_prefix_reuse.pdf}
 \caption{Measured RTX~4050 prefix-caching performance across $B \in \{16,32,64\}$ for shared system prompts $L_{\text{sys}} \in \{40, 80, 160\}$ tokens ($+24$-token unique suffix, $n=3$ repeats; $B=64$ with \texttt{--prefix-match-unit 16} is rejected at startup on single-group Transformers in vLLM~0.36.0). (a)~Measured Prometheus prefix-cache token hit rate. (b)~End-to-end serving throughput.}
 \label{fig:prefix}
 \end{figure*}
@@ -372,7 +378,7 @@ Using this calibrated model, Table~\ref{tab:policies} and Fig.~\ref{fig:sim}b ev
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig5_simulator_policies.pdf}
+\includegraphics[width=0.88\textwidth]{../figures/fig5_simulator_policies.pdf}
 \caption{(a)~Calibrated discrete-event simulator validation against all 9 measured RTX~4050 GPU conditions ($0.72\%$ throughput MAPE, $R^2=0.99992$). (b)~Continuous 3-phase shifting stream (1,900 reqs, starting cold at $B=64$): online sliding-window blue-green switching (\texttt{Online BG}) improves throughput and cuts waste by $48.2\%$, whereas in-place draining (\texttt{Online Drain}) stalls by $-13.1\%$. (c)~Heterogeneous 2-replica length-aware router on the 89/11 mixed API stream ($16{+}32$ cuts runtime KV waste by $58.5\%$ and median TTFT by $48.4\%$ vs.\ homogeneous $64{+}64$).}
 \label{fig:sim}
 \end{figure*}
@@ -416,7 +422,7 @@ Fig.~\ref{fig:map} visualizes the analytical decision surface $B^*(\bar{L},\vare
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.90\columnwidth]{../figures/fig6_selection_map.pdf}
+\includegraphics[width=0.84\columnwidth]{../figures/fig6_selection_map.pdf}
 \caption{Workload-aware block-size decision map $B^*(\bar{L}, \varepsilon)$ over mean request length $\bar{L}$ and waste tolerance $\varepsilon$, with operating points at $\varepsilon=2\%$ for Alpaca ($\bar{L}=75$), Mixed ($538$), Azure Conv ($1366$), and Azure Code ($2076$).}
 \label{fig:map}
 \end{figure}
