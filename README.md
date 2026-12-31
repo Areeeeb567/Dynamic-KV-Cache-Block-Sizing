@@ -14,7 +14,7 @@ Reproducible artifact, raw GPU measurement logs, calibrated discrete-event simul
 | `calibrate.py` | Weighted NNLS calibration of `simulator.py` against measured GPU wall-clock runs in `results/*/runs.csv`. |
 | `plots.py` | Generates all 6 publication-quality vector PDF figures in `figures/`. |
 | `summarize_tables.py` | Prints exact LaTeX-ready summary statistics from all CSV/JSON artifacts. |
-| `main.tex`, `refs.bib`, `main.pdf` | Complete 11-page two-column IEEEtran manuscript, 40 Crossref-verified references with printed DOIs (`biblatex` IEEE style), and compiled PDF. |
+| `paper/` (`main.tex`, `refs.bib`, `main.pdf`) | Complete 11-page two-column IEEEtran manuscript, 40 Crossref-verified references with printed DOIs (`biblatex` IEEE style), and compiled PDF. |
 | `results/` | Raw GPU measurement logs (`runs.csv`, `prefix_runs.csv`, `config.json`, per-request JSON latencies, vLLM server logs, and calibrated simulator outputs). |
 
 ## Environment Setup
@@ -55,6 +55,7 @@ python3 summarize_tables.py
 ## Compiling the Manuscript
 
 ```bash
+cd paper
 pdflatex main.tex
 bibtex main
 pdflatex main.tex

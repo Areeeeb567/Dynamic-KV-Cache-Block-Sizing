@@ -129,7 +129,7 @@ CloudSimLLM~\cite{jiang2027cloudsimllm} & Datacenter LLM simulator & Coarse requ
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+\includegraphics[width=\textwidth]{../figures/fig1_architecture.pdf}
 \caption{(a)~Paged KV-cache internal fragmentation on an 85-token short request across $B \in \{16,32,64\}$ (top), and block-aligned prefix reuse on a 40-token shared system prompt showing the $0\%$ reuse cliff at $B=64$ and vLLM~0.36.0's startup rejection of \texttt{B=64, PMU=16} on single-group Transformers (bottom). (b)~Four-stage reproducible methodology linking public trace analysis, controlled RTX~4050 vLLM~0.36.0 measurements, NNLS simulator calibration, and dynamic policy evaluation.}
 \label{fig:arch}
 \end{figure*}
@@ -277,7 +277,7 @@ Table~\ref{tab:frag} and Fig.~\ref{fig:frag} compare exact empirical internal fr
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig2_fragmentation.pdf}
+\includegraphics[width=0.96\textwidth]{../figures/fig2_fragmentation.pdf}
 \caption{(a)~Empirical internal KV-cache waste share (markers) versus closed-form analytical model $w(B)$ (dashed lines) across $B \in \{8,16,32,64,128\}$. (b)~Theoretical upper bound on extra concurrency if internal waste were zero ($\Delta C_{\max}(B)$), illustrating why long traces gain $<2.3\%$ at $B=64$ while short Alpaca requests lose over $42\%$ theoretical capacity.}
 \label{fig:frag}
 \end{figure*}
@@ -308,7 +308,7 @@ Table~\ref{tab:gpu} and Fig.~\ref{fig:gpu} present mean $\pm$ standard deviation
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig3_gpu_performance.pdf}
+\includegraphics[width=\textwidth]{../figures/fig3_gpu_performance.pdf}
 \caption{Measured RTX~4050 vLLM~0.36.0 performance across $B \in \{16,32,64\}$ (mean $\pm$ SD, $n=3$ repeats). (a)~Throughput normalized to $B=64$ (bar labels show absolute req/s). (b)~Mean concurrent running batch size normalized to $B=64$ (labels show active requests). (c)~Short-workload trade-off: smaller blocks cut median TTFT by $29.9\%$ while increasing recomputation preemptions by $2.47\times$.}
 \label{fig:gpu}
 \end{figure*}
@@ -358,7 +358,7 @@ Fig.~\ref{fig:prefix} reports measured GPU prefix-cache hit rates and end-to-end
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig4_prefix_reuse.pdf}
+\includegraphics[width=0.96\textwidth]{../figures/fig4_prefix_reuse.pdf}
 \caption{Measured RTX~4050 prefix-caching performance across $B \in \{16,32,64\}$ for shared system prompts $L_{\text{sys}} \in \{40, 80, 160\}$ tokens ($+24$-token unique suffix, $n=3$ repeats; $B=64$ with \texttt{--prefix-match-unit 16} is rejected at startup on single-group Transformers in vLLM~0.36.0). (a)~Measured Prometheus prefix-cache token hit rate. (b)~End-to-end serving throughput.}
 \label{fig:prefix}
 \end{figure*}
@@ -372,7 +372,7 @@ Using this calibrated model, Table~\ref{tab:policies} and Fig.~\ref{fig:sim}b ev
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig5_simulator_policies.pdf}
+\includegraphics[width=\textwidth]{../figures/fig5_simulator_policies.pdf}
 \caption{(a)~Calibrated discrete-event simulator validation against all 9 measured RTX~4050 GPU conditions ($0.72\%$ throughput MAPE, $R^2=0.99992$). (b)~Continuous 3-phase shifting stream (1,900 reqs, starting cold at $B=64$): online sliding-window blue-green switching (\texttt{Online BG}) improves throughput and cuts waste by $48.2\%$, whereas in-place draining (\texttt{Online Drain}) stalls by $-13.1\%$. (c)~Heterogeneous 2-replica length-aware router on the 89/11 mixed API stream ($16{+}32$ cuts runtime KV waste by $58.5\%$ and median TTFT by $48.4\%$ vs.\ homogeneous $64{+}64$).}
 \label{fig:sim}
 \end{figure*}
@@ -416,7 +416,7 @@ Fig.~\ref{fig:map} visualizes the analytical decision surface $B^*(\bar{L},\vare
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.90\columnwidth]{figures/fig6_selection_map.pdf}
+\includegraphics[width=0.90\columnwidth]{../figures/fig6_selection_map.pdf}
 \caption{Workload-aware block-size decision map $B^*(\bar{L}, \varepsilon)$ over mean request length $\bar{L}$ and waste tolerance $\varepsilon$, with operating points at $\varepsilon=2\%$ for Alpaca ($\bar{L}=75$), Mixed ($538$), Azure Conv ($1366$), and Azure Code ($2076$).}
 \label{fig:map}
 \end{figure}
