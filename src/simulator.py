@@ -929,11 +929,17 @@ def evaluate_policies(
             "Homo-64+64": simulate_heterogeneous_cluster(
                 mreqs, (64, 64), params, prompt_threshold=None, work_conserving=True
             ),
+            "Homo-64+64(P<=64)": simulate_heterogeneous_cluster(
+                mreqs, (64, 64), params, prompt_threshold=64, work_conserving=True
+            ),
             "Homo-32+32": simulate_heterogeneous_cluster(
                 mreqs, (32, 32), params, prompt_threshold=None, work_conserving=True
             ),
             "Homo-16+16": simulate_heterogeneous_cluster(
                 mreqs, (16, 16), params, prompt_threshold=None, work_conserving=True
+            ),
+            "Homo-16+16(P<=64)": simulate_heterogeneous_cluster(
+                mreqs, (16, 16), params, prompt_threshold=64, work_conserving=True
             ),
             "Hetero-16+32(P<=64)": simulate_heterogeneous_cluster(
                 mreqs, (16, 32), params, prompt_threshold=64, work_conserving=True

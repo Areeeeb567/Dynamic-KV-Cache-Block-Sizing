@@ -149,6 +149,19 @@ def main():
     ss_tot = float(np.sum((meas_arr - np.mean(meas_arr)) ** 2))
     r2_rps = 1.0 - ss_res / ss_tot if ss_tot > 0 else 1.0
 
+    # Leave-one-out cross-validation (out-of-sample generalization error)
+    loo_dur_apes, loo_rps_apes = [], []
+    for i in range(len(keys)):
+        mask = np.arange(len(keys)) != i
+        c_loo, _ = nnls(X[mask] * w[mask, None], y[mask] * w[mask])
+        pred_d = float(X[i] @ c_loo)
+        block_i, wname_i = keys[i]
+        meas_d = y[i]
+        meas_rps = gpu[(block_i, wname_i)]["req_per_s_mean"]
+        pred_rps = len(work[wname_i]) / pred_d
+        loo_dur_apes.append(abs(pred_d - meas_d) / meas_d)
+        loo_rps_apes.append(abs(pred_rps - meas_rps) / meas_rps)
+
     summary = {
         "runs_csv": str(a.runs_csv),
         "params": vars(params),
@@ -157,6 +170,8 @@ def main():
             "req_per_s_mape": float(np.mean(ape_rps)),
             "running_mean_mape": float(np.mean(ape_run)),
             "req_per_s_r2": r2_rps,
+            "loocv_duration_mape": float(np.mean(loo_dur_apes)),
+            "loocv_req_per_s_mape": float(np.mean(loo_rps_apes)),
         },
         "validation": validation,
     }
@@ -164,9 +179,13 @@ def main():
     out_params.write_text(json.dumps(summary, indent=2))
     print(f"\nCalibrated parameters: {params}")
     print(
-        f"Validation: duration MAPE = {summary['metrics']['duration_mape']:.2%}, "
+        f"In-sample fit: duration MAPE = {summary['metrics']['duration_mape']:.2%}, "
         f"req/s MAPE = {summary['metrics']['req_per_s_mape']:.2%}, "
         f"R^2 = {r2_rps:.5f}, running-batch MAPE = {summary['metrics']['running_mean_mape']:.2%}"
+    )
+    print(
+        f"Leave-one-out CV: duration MAPE = {summary['metrics']['loocv_duration_mape']:.2%}, "
+        f"req/s MAPE = {summary['metrics']['loocv_req_per_s_mape']:.2%}"
     )
 
     # Run full policy evaluation with calibrated params

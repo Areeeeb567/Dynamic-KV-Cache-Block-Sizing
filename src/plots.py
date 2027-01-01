@@ -148,7 +148,7 @@ def fig1_architecture():
          "Fixed 512 MiB KV pool, FlashAttn, TinyLlama-1.1B FP16\n27 base runs (B in {16,32,64}) + 27 prefix-cache runs"),
         (0.25, 2.25, 10.1, 1.05, "#E8F8F5", C_GREEN,
          "3. Calibrated Discrete-Event Simulator (NNLS)",
-         "Exact paged allocator + LIFO preemption + step timing\nCalibrated to GPU wall-clock runs (<1% MAPE, R^2 > 0.999)"),
+         "Exact paged allocator + LIFO preemption + step timing\nIn-sample fit 0.72% MAPE; leave-one-out CV 1.22% MAPE"),
         (0.25, 0.85, 10.1, 1.05, "#F4ECF7", C_PURPLE,
          "4. Policy Evaluation & Selection Map",
          "Fixed B in {8..128} vs. Analytical Selector vs. Oracle\nStatic & 3-phase shifting cloud workloads + decision map"),
@@ -452,19 +452,19 @@ def fig5_simulator_policies(cal_json: pathlib.Path, pol_json: pathlib.Path):
     lo, hi = 0.0, max(all_v) * 1.12
     ax1.plot([lo, hi], [lo, hi], linestyle="--", color="#555555", linewidth=0.9, label="y = x")
     mape = cal["metrics"]["req_per_s_mape"] * 100.0
-    r2 = cal["metrics"]["req_per_s_r2"]
+    loocv = cal["metrics"].get("loocv_req_per_s_mape", 0.0122) * 100.0
     rmape = cal["metrics"]["running_mean_mape"] * 100.0
     ax1.text(
         0.04, 0.72,
-        f"MAPE: {mape:.2f}%\n$R^2$: {r2:.5f}\nBatch: {rmape:.2f}%",
-        transform=ax1.transAxes, fontsize=6.6,
+        f"Fit MAPE: {mape:.2f}%\nLOOCV: {loocv:.2f}%\nBatch: {rmape:.2f}%",
+        transform=ax1.transAxes, fontsize=6.5,
         bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor="#CCCCCC")
     )
     ax1.set_xlim(lo, hi)
     ax1.set_ylim(lo, hi)
     ax1.set_xlabel("Measured GPU (req/s)")
     ax1.set_ylabel("Simulated (req/s)")
-    ax1.set_title("(a) Simulator Validation", fontsize=8.5, fontweight="bold")
+    ax1.set_title("(a) Simulator Calibration Fit", fontsize=8.5, fontweight="bold")
     ax1.grid(True)
     ax1.legend(loc="lower right", frameon=True, fontsize=6.5)
 
@@ -499,37 +499,38 @@ def fig5_simulator_policies(cal_json: pathlib.Path, pol_json: pathlib.Path):
     ax2.set_title("(b) Online Shifting Stream", fontsize=8.5, fontweight="bold")
     ax2.grid(True, axis="y")
 
-    # Panel (c): 2-Replica Cluster Routing (API Mix: Waste vs Median TTFT)
+    # Panel (c): 2-Replica Cluster Routing vs Block Size (API Mix: Waste vs Median TTFT)
     hc = pol["hetero_cluster"]["mixed_89_11_api"]
     c_order = [
-        ("Homo-64+64", "Homo\n64+64"),
-        ("Homo-16+16", "Homo\n16+16"),
-        ("Hetero-16+32(P<=64)", "Hetero\n16+32"),
-        ("Hetero-16+64(P<=64)", "Hetero\n16+64"),
+        ("Homo-64+64", "64+64\nFIFO"),
+        ("Homo-64+64(P<=64)", "64+64\nRouted"),
+        ("Homo-16+16", "16+16\nFIFO"),
+        ("Homo-16+16(P<=64)", "16+16\nRouted"),
+        ("Hetero-16+32(P<=64)", "16+32\nRouted"),
     ]
     cx = np.arange(len(c_order))
-    cw = 0.36
+    cw = 0.34
     wastes = [100.0 * hc[k]["runtime_waste_share"] for k, _ in c_order]
     ttfts = [hc[k]["ttft_p50"] for k, _ in c_order]
 
-    b_w = ax3.bar(cx - cw / 2, wastes, cw, color=C_ORANGE, edgecolor="#222222",
+    b_w = ax3.bar(cx - cw * 0.54, wastes, cw, color=C_ORANGE, edgecolor="#222222",
                   linewidth=0.5, label="KV Waste (%)")
-    b_t = ax3.bar(cx + cw / 2, ttfts, cw, color=C_BLUE, edgecolor="#222222",
+    b_t = ax3.bar(cx + cw * 0.54, ttfts, cw, color=C_BLUE, edgecolor="#222222",
                   linewidth=0.5, label="TTFT p50 (s)")
     for bar, v in zip(b_w, wastes):
-        ax3.text(bar.get_x() + bar.get_width() / 2, v + 0.22, f"{v:.1f}%",
-                 ha="center", va="bottom", fontsize=5.8)
+        ax3.text(bar.get_x() + bar.get_width() / 2 - 0.03, v + 0.28, f"{v:.1f}%",
+                 ha="center", va="bottom", fontsize=4.9)
     for bar, v in zip(b_t, ttfts):
-        ax3.text(bar.get_x() + bar.get_width() / 2, v + 0.22, f"{v:.1f}s",
-                 ha="center", va="bottom", fontsize=5.8)
+        ax3.text(bar.get_x() + bar.get_width() / 2 + 0.03, v + 0.28, f"{v:.1f}s",
+                 ha="center", va="bottom", fontsize=4.9)
 
     ax3.set_ylim(0, max(max(wastes), max(ttfts)) * 1.28)
     ax3.set_xticks(cx)
-    ax3.set_xticklabels([lbl for _, lbl in c_order], fontsize=6.6)
+    ax3.set_xticklabels([lbl for _, lbl in c_order], fontsize=6.0)
     ax3.set_ylabel("KV Waste (%) / TTFT p50 (s)")
-    ax3.set_title("(c) 2-Replica Dynamic Router", fontsize=8.5, fontweight="bold")
+    ax3.set_title("(c) Routing vs. Block Size (89/11)", fontsize=8.4, fontweight="bold")
     ax3.grid(True, axis="y")
-    ax3.legend(loc="upper right", frameon=True, fontsize=6.3)
+    ax3.legend(loc="upper right", frameon=True, fontsize=6.1)
 
     plt.tight_layout(w_pad=1.6)
     save(fig, "fig5_simulator_policies")

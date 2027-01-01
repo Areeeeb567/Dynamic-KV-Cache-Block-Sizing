@@ -11,7 +11,9 @@
     "duration_mape": 0.007139406127946514,
     "req_per_s_mape": 0.007228856231690926,
     "running_mean_mape": 0.03297546663940551,
-    "req_per_s_r2": 0.9999220139469476
+    "req_per_s_r2": 0.9999220139469476,
+    "loocv_duration_mape": 0.012067598187403487,
+    "loocv_req_per_s_mape": 0.012184333836411565
   },
   "validation": [
     {

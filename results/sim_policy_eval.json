@@ -1816,6 +1816,35 @@
         ],
         "runtime_waste_share": 0.03580774156950761
       },
+      "Homo-64+64(P<=64)": {
+        "replica_blocks": [
+          64,
+          64
+        ],
+        "prompt_threshold": 64,
+        "work_conserving": true,
+        "ok": 1000,
+        "duration_s": 81.05750826738989,
+        "req_per_s": 12.336920062990739,
+        "output_tok_per_s": 1868.4142066198842,
+        "ttft_p50": 0.5079415109306864,
+        "ttft_p99": 58.6808559969852,
+        "tpot_p50": 0.03576650608444139,
+        "preemptions": 225,
+        "preemptions_per_replica": [
+          144,
+          81
+        ],
+        "routed_counts": [
+          709,
+          291
+        ],
+        "overflow_counts": [
+          210,
+          0
+        ],
+        "runtime_waste_share": 0.04226722139810029
+      },
       "Homo-32+32": {
         "replica_blocks": [
           32,
@@ -1873,6 +1902,35 @@
           0
         ],
         "runtime_waste_share": 0.008708703167291875
+      },
+      "Homo-16+16(P<=64)": {
+        "replica_blocks": [
+          16,
+          16
+        ],
+        "prompt_threshold": 64,
+        "work_conserving": true,
+        "ok": 1000,
+        "duration_s": 79.99579545402563,
+        "req_per_s": 12.500656994838058,
+        "output_tok_per_s": 1893.212001211229,
+        "ttft_p50": 0.745297296476134,
+        "ttft_p99": 57.433003693525684,
+        "tpot_p50": 0.03701678815951076,
+        "preemptions": 280,
+        "preemptions_per_replica": [
+          172,
+          108
+        ],
+        "routed_counts": [
+          733,
+          267
+        ],
+        "overflow_counts": [
+          234,
+          0
+        ],
+        "runtime_waste_share": 0.010235531125877877
       },
       "Hetero-16+32(P<=64)": {
         "replica_blocks": [
@@ -1963,6 +2021,35 @@
         ],
         "runtime_waste_share": 0.08482910971328997
       },
+      "Homo-64+64(P<=64)": {
+        "replica_blocks": [
+          64,
+          64
+        ],
+        "prompt_threshold": 64,
+        "work_conserving": true,
+        "ok": 1800,
+        "duration_s": 48.19556919520626,
+        "req_per_s": 37.34783155500186,
+        "output_tok_per_s": 3115.61835470418,
+        "ttft_p50": 3.931169948387728,
+        "ttft_p99": 15.796162226291354,
+        "tpot_p50": 0.06148845370865415,
+        "preemptions": 359,
+        "preemptions_per_replica": [
+          311,
+          48
+        ],
+        "routed_counts": [
+          1622,
+          178
+        ],
+        "overflow_counts": [
+          41,
+          0
+        ],
+        "runtime_waste_share": 0.1293737791179656
+      },
       "Homo-32+32": {
         "replica_blocks": [
           32,
@@ -2020,6 +2107,35 @@
           0
         ],
         "runtime_waste_share": 0.021481548980053403
+      },
+      "Homo-16+16(P<=64)": {
+        "replica_blocks": [
+          16,
+          16
+        ],
+        "prompt_threshold": 64,
+        "work_conserving": true,
+        "ok": 1800,
+        "duration_s": 47.626668168785145,
+        "req_per_s": 37.79395177552506,
+        "output_tok_per_s": 3152.834447033926,
+        "ttft_p50": 4.4499322202962635,
+        "ttft_p99": 13.608027181178132,
+        "tpot_p50": 0.06347903645812392,
+        "preemptions": 697,
+        "preemptions_per_replica": [
+          641,
+          56
+        ],
+        "routed_counts": [
+          1619,
+          181
+        ],
+        "overflow_counts": [
+          38,
+          0
+        ],
+        "runtime_waste_share": 0.03147956728214989
       },
       "Hetero-16+32(P<=64)": {
         "replica_blocks": [

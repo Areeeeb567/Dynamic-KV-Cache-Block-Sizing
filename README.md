@@ -10,11 +10,11 @@ Reproducible artifact, raw GPU measurement logs, calibrated discrete-event simul
 | `src/workload.py` | Deterministic trace loader, tokenizer caching (Mistral Tekken & TinyLlama), and dataset statistics generator (Table II). |
 | `src/gpu_bench.py` | Controlled RTX 4050 GPU benchmark sweeping vLLM 0.36.0 across `block_size` $\in \{16, 32, 64\}$ with a fixed 512 MiB KV-cache pool, pinned FlashAttention backend, shuffled repeat order, and `--resume` support (Table V, Fig. 3). |
 | `src/prefix_bench.py` | Controlled GPU prefix-caching benchmark testing shared system prompts ($L_{\text{sys}} \in \{40, 80, 160\}$ tokens) across `B=16`, `B=32`, `B=64`, and `B=64 --prefix-match-unit 16` (Fig. 4). |
-| `src/simulator.py` | Discrete-event paged KV-cache simulator with LIFO recomputation preemption, calibrated step timing, analytical selector $B^*(\bar{L}, \varepsilon)$, online sliding-window dynamic controller (blue-green vs.\ in-place drain), and heterogeneous 2-replica length-aware router (Table VI, Fig. 5). |
-| `src/calibrate.py` | Weighted NNLS calibration of `src/simulator.py` against measured GPU wall-clock runs in `results/*/runs.csv`. |
+| `src/simulator.py` | Discrete-event paged KV-cache simulator with LIFO recomputation preemption, calibrated step timing, analytical selector $B^*(\bar{L}, \varepsilon)$, online sliding-window controller (blue-green vs.\ in-place drain), and controlled 2-replica length-aware router (Table VI, Fig. 5). |
+| `src/calibrate.py` | Weighted NNLS calibration and leave-one-out cross-validation (LOOCV) of `src/simulator.py` against measured GPU wall-clock runs in `results/*/runs.csv`. |
 | `src/plots.py` | Generates all 6 publication-quality vector PDF figures in `figures/`. |
 | `src/summarize_tables.py` | Prints exact LaTeX-ready summary statistics from all CSV/JSON artifacts. |
-| `paper/` (`main.tex`, `refs.bib`, `main.pdf`) | Complete 11-page two-column IEEEtran manuscript, 40 Crossref-verified references with printed DOIs (`biblatex` IEEE style), and compiled PDF. |
+| `paper/` (`main.tex`, `refs.bib`, `main.pdf`) | Complete 9-page two-column IEEEtran manuscript, 40 Crossref-verified references with printed DOIs (`biblatex` IEEE style), and compiled PDF. |
 | `results/` | Raw GPU measurement logs (`runs.csv`, `prefix_runs.csv`, `config.json`, per-request JSON latencies, vLLM server logs, and calibrated simulator outputs). |
 
 ## Environment Setup
