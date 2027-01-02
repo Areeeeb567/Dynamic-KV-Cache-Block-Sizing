@@ -142,7 +142,8 @@ def fig1_architecture():
     boxes = [
         (0.25, 5.05, 10.1, 1.05, "#EBF5FB", C_BLUE,
          "1. Public Traces & Analytical Model",
-         "Azure Conv (19k), Azure Code (8.8k), Alpaca (52k)\nClosed-form waste w(B) & rule B* <= 1 + 2*eps*L/(1-eps)"),
+         "Azure Conv (19k), Azure Code (8.8k), Alpaca (52k)\n"
+         r"Closed-form waste $w(B)$ & rule $B^* \leq 1 + 2\varepsilon\bar{L}/(1-\varepsilon)$"),
         (0.25, 3.65, 10.1, 1.05, "#FEF9E7", C_ORANGE,
          "2. Controlled GPU Runs (RTX 4050, vLLM 0.36.0)",
          "Fixed 512 MiB KV pool, FlashAttn, TinyLlama-1.1B FP16\n27 base runs (B in {16,32,64}) + 27 prefix-cache runs"),
@@ -560,11 +561,11 @@ def fig6_selection_map():
         mask = (eps_b >= 0.5) & (eps_b <= 10.0)
         ax.plot(L_grid[mask], eps_b[mask], color="#333333", linewidth=1.0)
 
-    # Region labels placed cleanly in open regions
-    ax.text(68, 7.6, "B* = 16", fontsize=8.6, fontweight="bold", color=C_BLUE)
-    ax.text(260, 7.6, "B* = 32", fontsize=8.6, fontweight="bold", color=C_GREEN)
-    ax.text(440, 8.8, "B* = 64", fontsize=8.4, fontweight="bold", color="#9A7D0A")
-    ax.text(1350, 7.8, "B* = 128", fontsize=8.5, fontweight="bold", color=C_RED)
+    # Region labels centered strictly inside each band with clear margin
+    ax.text(75, 8.4, r"$\mathbf{B^*\!=\!16}$", fontsize=7.6, color=C_BLUE, ha="center", va="center")
+    ax.text(238, 8.6, r"$\mathbf{B^*\!=\!32}$", fontsize=6.6, color=C_GREEN, ha="center", va="center")
+    ax.text(485, 8.6, r"$\mathbf{B^*\!=\!64}$", fontsize=6.6, color="#9A7D0A", ha="center", va="center")
+    ax.text(1750, 8.4, r"$\mathbf{B^*\!=\!128}$", fontsize=7.6, color=C_RED, ha="center", va="center")
 
     ax.axhline(2.0, color="#222222", linestyle="--", linewidth=0.9)
     ax.text(32, 2.30, r"$\varepsilon = 2\%$", fontsize=7.2, color="#222222")
